@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All application data is accessed through authenticated Next.js API routes
+    // using Firebase Admin SDK. Admin SDK bypasses these client security rules.
+    // Deny direct client reads/writes to prevent role and record tampering.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

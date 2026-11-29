@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {requireUser,jsonError} from '@/lib/server-auth';import {db} from '@/lib/firebase-admin';
+export async function PATCH(req){try{const user=await requireUser(req);const body=await req.json();const allowed={phone:body.phone,address:body.address};await db().collection('users').doc(user.uid).set(allowed,{merge:true});return NextResponse.json({success:true})}catch(e){return jsonError(e)}}

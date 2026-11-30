@@ -12,7 +12,7 @@ import {isGmail,isPhone10,normEmail,validatePerson,EMAIL_MSG,PHONE_MSG} from '@/
 import {AreaChart,Area,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer} from 'recharts';
 import {LayoutDashboard,Users,GraduationCap,BookOpen,ClipboardCheck,ChartNoAxesCombined,LogOut,Plus,RefreshCw,Trash2,Search,Menu,X,ChevronRight,UserCheck,UserX,Activity,Award,CalendarDays,School,UsersRound,Pencil,ArrowLeft,Eye,Download,type LucideIcon} from 'lucide-react';
 import {errMsg,type AttendanceRecord,type AttendanceStatus,type ChildProfile,type DashboardStats,type ListResponse,type MarksRecord,type Person,type Role,type RosterStudent} from '@/lib/types';
-import {TableSkeleton,CardsSkeleton,PulseValue} from './Loader';
+import {TableSkeleton,SectionLoader,PulseValue} from './Loader';
 
 /** A row of the generic records table (people, attendance or marks) */
 type Row = Person & Partial<Omit<AttendanceRecord,'id'>> & Partial<Omit<MarksRecord,'id'|'marks'|'totalMarks'>> & {marks?: number|string; totalMarks?: number|string};
@@ -205,7 +205,7 @@ function FamilyView({section,role}: {section: Tab; role: Role}){
       .then(([f,a,m])=>{setChildren(f.children||[]);setAtt(a.items||[]);setMarks(m.items||[])})
       .catch(e=>setErr(errMsg(e))).finally(()=>setLoading(false));
   },[]);
-  if(loading)return <div className="space-y-4"><div className="surface p-5 flex items-center gap-4"><div className="w-14 h-14 rounded-2xl bg-slate-200"/><div className="space-y-2 flex-1"><div className="h-5 w-48 rounded-lg bg-slate-200"/><div className="h-3 w-24 rounded-full bg-slate-100"/></div></div><CardsSkeleton/><div className="surface"><TableSkeleton rows={5} label="Loading…"/></div></div>;
+  if(loading)return <div className="surface"><SectionLoader label={role==='parent'?'Loading your child’s details…':'Loading your details…'} className="py-20"/></div>;
   if(err)return <div className="surface p-6 text-rose-600">{err}</div>;
   if(!children.length)return <div className="surface p-10 text-center">
     <GraduationCap size={36} className="mx-auto text-slate-300"/>

@@ -5,7 +5,7 @@ import {Line,Bar,Doughnut} from 'react-chartjs-2';
 import {useTheme} from './Theme';
 import {GraduationCap,Users,UsersRound,UserCheck,Award,ClipboardCheck,Plus,ChevronRight,AlertTriangle,Trophy,UserX,Clock,TrendingUp,School,type LucideIcon} from 'lucide-react';
 import type {DashboardStats,MarksRecord,AttendanceRecord,Student} from '@/lib/types';
-import {PulseValue} from './Loader';
+import {PulseValue,Spinner} from './Loader';
 
 ChartJS.register(CategoryScale,LinearScale,PointElement,LineElement,BarElement,ArcElement,Tooltip,Legend,Filler);
 ChartJS.defaults.font.family='inherit';
@@ -30,9 +30,9 @@ function Panel({title,icon:Icon,iconCls='text-blue-600',right,children,className
     {children}
   </div>;
 }
-// while loading: chart placeholder; otherwise the empty-state text
+// while loading: spinner; otherwise the empty-state text
 const Empty=({text,busy}: {text: string; busy?: boolean})=>busy
-  ?<div className="h-full min-h-[160px] flex items-end gap-2 px-2 pb-2" role="status" aria-label="Loading chart">{[45,70,35,85,55,65,40].map((h,i)=><div key={i} className="flex-1 rounded-t-lg bg-slate-200" style={{height:`${h}%`}}/>)}</div>
+  ?<div className="h-full min-h-[160px] grid place-items-center" role="status" aria-label="Loading chart"><Spinner size={40}/></div>
   :<div className="h-full min-h-[160px] grid place-items-center text-sm text-slate-400">{text}</div>;
 
 interface Props {stats: DashboardStats; busy: boolean; name: string; onNavigate: (tab: string, openAdd?: boolean) => void}
@@ -117,7 +117,7 @@ export default function AdminDashboard({stats,busy,name,onNavigate}: Props){
           <div className="text-blue-200 text-sm font-medium">{new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
           <h2 className="text-2xl lg:text-3xl font-extrabold mt-1">{greet}, {name} 👋</h2>
           <p className="text-blue-100 mt-2 max-w-xl text-sm leading-6">
-            {busy?<span className="inline-block h-4 w-72 max-w-full rounded-full bg-white/20 align-middle"/>:students.length
+            {busy?<span className="inline-flex items-center gap-3"><Spinner size={22} light/>Loading today’s summary…</span>:students.length
               ?<>Attendance has been marked for <b className="text-white">{students.length-d.notMarked} of {students.length}</b> students today{d.todayRate!==null&&<> with <b className="text-white">{d.todayRate}%</b> present</>}.{d.notMarked>0&&<> <b className="text-amber-300">{d.notMarked}</b> still to be marked.</>}</>
               :'Start by adding students, teachers and parents.'}
           </p>
@@ -135,7 +135,7 @@ export default function AdminDashboard({stats,busy,name,onNavigate}: Props){
         <div className="flex items-center justify-between"><div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${k.bg} text-white grid place-items-center shadow-sm`}><k.icon size={18}/></div><ChevronRight size={15} className="text-slate-300 group-hover:text-blue-500"/></div>
         <div className="text-2xl font-extrabold text-slate-900 mt-4">{v(k.value)}</div>
         <div className="text-[11px] font-semibold tracking-wider uppercase text-slate-500 mt-0.5">{k.label}</div>
-        <div className="text-xs text-slate-400 mt-1 truncate">{busy?<span className="inline-block h-3 w-20 rounded-full bg-slate-100 align-middle"/>:k.sub}</div>
+        <div className="text-xs text-slate-400 mt-1 truncate">{busy?'':k.sub}</div>
       </button>)}
     </div>
 

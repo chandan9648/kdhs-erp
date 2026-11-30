@@ -66,3 +66,40 @@ html.dark .hover\:text-blue-600:hover,html.dark .hover\:text-blue-500:hover{colo
 /* recharts (teacher dashboard) */
 html.dark .recharts-cartesian-grid line{stroke:#1f2a40}
 html.dark .recharts-default-tooltip{background:#0f172a!important;border-color:#24314a!important;color:#e2e8f0}
+
+/* ================= Loader (orbit) =================
+   Two dots orbiting on tilted rings. Colours follow the app palette:
+   primary blue + sky accent (lighter shades in dark mode).
+   Size is controlled by --loader-size (see components/Loader.tsx). */
+.kd-loader{
+  --loader-size:48px;
+  position:relative;flex-shrink:0;
+  width:var(--loader-size);height:var(--loader-size);
+  font-size:calc(var(--loader-size) / 3); /* .2em orbit offset scales with size */
+  border-radius:50%;
+  transform:rotateZ(45deg);perspective:1000px;
+  color:#2563eb;
+}
+.kd-loader::before,.kd-loader::after{
+  content:'';display:block;position:absolute;top:0;left:0;
+  width:inherit;height:inherit;border-radius:50%;
+  transform:rotateX(70deg);
+  animation:1s kd-orbit linear infinite;
+}
+.kd-loader::after{color:#0ea5e9;transform:rotateY(70deg);animation-delay:.4s}
+html.dark .kd-loader{color:#7aa2ff}
+html.dark .kd-loader::after{color:#38bdf8}
+/* on dark/coloured backgrounds (e.g. the admin hero banner) */
+.kd-loader.kd-loader-light{color:#ffffff}
+.kd-loader.kd-loader-light::after{color:#93c5fd}
+@keyframes kd-orbit{
+  0%,100%{box-shadow:.2em 0 0 0 currentcolor}
+  12%{box-shadow:.2em .2em 0 0 currentcolor}
+  25%{box-shadow:0 .2em 0 0 currentcolor}
+  37%{box-shadow:-.2em .2em 0 0 currentcolor}
+  50%{box-shadow:-.2em 0 0 0 currentcolor}
+  62%{box-shadow:-.2em -.2em 0 0 currentcolor}
+  75%{box-shadow:0 -.2em 0 0 currentcolor}
+  87%{box-shadow:.2em -.2em 0 0 currentcolor}
+}
+@media (prefers-reduced-motion:reduce){.kd-loader::before,.kd-loader::after{animation-duration:3s}}

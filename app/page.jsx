@@ -1,2 +1,0 @@
-'use client';import {useAuth} from '@/components/AuthProvider';import {useRouter} from 'next/navigation';import {useEffect} from 'react';
-export default function Home(){const {user,profile,loading}=useAuth();const router=useRouter();useEffect(()=>{if(!loading){if(!user)router.replace('/login');else if(profile)router.replace('/'+profile.role)}} ,[user,profile,loading,router]);return <div className="min-h-screen grid place-items-center text-slate-500">Opening School ERP…</div>}
